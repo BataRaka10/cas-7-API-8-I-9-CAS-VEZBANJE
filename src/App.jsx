@@ -11,6 +11,8 @@ import MovieCard from './Templates/Snipets/MovieCard'
 import Navigation from './Templates/Snipets/Navigation'
 import "bootstrap/dist/css/bootstrap.min.css"
 import Footer from './Templates/Snipets/Footer'
+import Search from './Components/Search'
+import SearchResuts from './Templates/SearchResults'
 
 
 // * vezba: kako se preko bootstrapa ovde dodaje container !
@@ -33,19 +35,17 @@ const apiUrl = import.meta.env.VITE_OMDBAPI_URL
 console.log(apiKey)
 console.log(apiUrl)
 
-// * sa fetch -> mi pozivamo api
+// * sa fetch -> mi pozivamo api ***
 
 // ** GET METODA kada imamo ovako vidljive (expose)?t=Terminator&apikey=b676ab91
 
 fetch("https://www.omdbapi.com/?t=Terminator&apikey=b676ab91")
-    // hvatamo response ili ti odgovor koji dobija nazad -> u prvovim than console.log(response) ->  dobijamo ugrubo podatke !
-    // .then(response => console.log(response))
-    
+    // * hvatamo response ili ti odgovor koji dobija nazad *** -> u prvovim than console.log(response) ->  dobijamo ugrubo podatke !
     // * u prvom then -> mi poretvoramo taj odgovor koji smo mi dobili u JSON
     // .then(response => console.log(response))
-    .then(response => response.json()) // da poretvorimo odgovor u JSON
+    .then(response => response.json())  // da poretvorimo odgovor u JSON
 
-    // * mi sa drugim then: samo ispisujemo odgovor (te podatke) JSON
+    // * mi sa drugim then: samo ispisujemo odgovor (te podatke) u JSON
     .then(jsonResponse => console.log(jsonResponse))
 
 
@@ -56,22 +56,31 @@ axios.get("https://www.omdbapi.com/?t=Terminator&apikey=b676ab91")
     .then(response => console.log(response.data))
     .catch(error => console.log(error))
 
-    // * vezba: imamo stavari u .emv i url i api key "https://www.omdbapi.com/?t=Terminator&apikey" -> da promenimo da ne poziva ovako https://www.omdbapi.com/? axios -> vec da iz .env povlaci te podatke, ne smemo da imamo nigde kljuc od apija vec koristeci .env izvucemo ove podatke https://www.omdbapi.com/ /// u axios pozivo treba da promenimo sve iz .env https://www.omdbapi.com/?t=Terminator&apikey=7b676ab91
+
+// * vezba: imamo stavari u .emv i url i api key "https://www.omdbapi.com/?t=Terminator&apikey" -> da promenimo da ne poziva ovako https://www.omdbapi.com/? axios -> vec da iz .env povlaci te podatke, ne smemo da imamo nigde kljuc od apija vec koristeci .env izvucemo ove podatke https://www.omdbapi.com/ /// u axios pozivo treba da promenimo sve iz .env https://www.omdbapi.com/?t=Terminator&apikey=7b676ab91
 
 axios.get(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
 
 console.log(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
 
-// * domaci: forma u koju mogu upisati ime nekog filma
+// axios.get(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
+
+// console.log(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
+
+
+// * domaci: forma u koju mogu upisati ime nekog filma ***
+// * praviti male commite !!!
 function App() {
 
     return (
         <>
             <Navigation />
-            <Movies />
+            <Search />
+            <SearchResuts />
+            {/* <Movies /> */}
             <Footer />
         </>
     )
 }
 
-export default App
+export default App;

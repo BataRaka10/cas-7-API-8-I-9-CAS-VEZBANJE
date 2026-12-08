@@ -1,12 +1,70 @@
+import { useState } from "react";
+import { Button, Container, Form } from "react-bootstrap";
+import axios from "axios";
+import SearchResuts from "../Templates/SearchResults";
 
+// * formBasicTerm -> trm koji trazimo ***
+// * u popstmenu da vezbam s- search ***
 
+// * * domaci: napisati jednu metodu, kada se klikne na search da nam ispise sta mi trazimo 1. korak *
 const Search = () => {
+
+    // const [movies, setMovies] = useState([]);
+    // const [movies, setMovies] = useState([]);
+
+    // const [searchTerm, setSearchTerm] = useState();
+    // const [searchTerm, setSearchTerm] = useState();
+
+    // * metoda: setMovies: ona nam setuje nas state, kada se taj state setuje: on ce refresovati SearchResults(seearch rezultate), kada god vi dobijete nove podatke: on bukvalno rifresuje sve stvari KOJE KORISTI TA STATE !* / Ako smo setovali movije(movies) on ce ce sve stvari koji koriosti movies da refresuje ukljucujuci SearchResults: Preci ce preko svih rezultata i za svaki taj rezutat vraca jedan MovieCard !!! ** 
+    // ? JEDAN MOIE CARD NAM JE PRIKAZ TO ODREDJEMNOG FILMA **  ./ IMAMO SEARCH (PRETRAGA) **
+    // ?  SEARCHRESULTS: TO SU SVI NASI ZAJEDNICKI REZULATI **
+    // ? MOVICARD NA KRAJU: da li nam je optrenan SearchResults (da) reusable komponenta (MOVICARD JEDAN REZULTAT)
+    const searchMovies = () => {
+        // console.log(searchTerm)
+
+        // * setSearchTerm umestto movieName i s = vise rezultata kao pretraga(sve filmove) , a t = samo naslov jednog filma *
+
+        // axios.get(`${import.meta.env.VITE_OMDBAPI_URL}?s=${searchTerm}&apikey=${import.meta.env.VITE_OMDBAPI_KEY}`)
+            // * zastio ne isopisuje poruku:   **
+            // * kada mi dobijemo api response, kada dobijam odgovore mi ga ne stavljam u SET, vec samo cobnsollogujrmo, problem nismo ga setovali u steatu !**
+            // .then(response => setMovies(response.data.Search))
+            // .then(resopnse => console.log(resopnse.data.Search))
+            // .then(response => setMovieData(response.data))
+            // .then(response => console.log(response))
+    }
 
     return (
         <>
-        
+
+
+
+                    {/* problem kada se klikne na dugme: ne ispisuje nista kada se klikne na search on ne dolazi do SearchResults ! */}
+
+
+            {/* <SearchResuts movies={movies} /> */}
+            {/* prosledjivanje filmocva(prop) */}
+            
+
         </>
     )
 }
 
 export default Search;
+// * prosledjivanje : <SearchResuts movies={movies}/>
+
+{/* <Form className="bg-dark text-white">
+
+<Container className="p-5">
+    <Form.Group className="mb-1" controlId="formBasicTerm">
+        <Form.Label>Movie title</Form.Label>
+        <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter email" />
+    </Form.Group>
+
+    <Button variant="primary" type="button" onClick={searchMovies}>
+        Search
+    </Button>
+</Container>
+
+<SearchResuts movies={movies} />
+
+</Form> */}
