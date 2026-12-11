@@ -56,8 +56,8 @@ const Movies = () => {
     // const [movieName, setMovieName] = useState();
 
     // * resenje: treba da pokazemo: lord of the rings filmove na page load-u (da to bude default) -> da bude default: useState("Lord of the rings") -> da prvi put kada se ocita komponenta da pozove * !
-    const [movieName, setMovieName] = useState("Lord of the rings");
-    // const [movieName, setMovieName] = useState("Lord of the rings")
+    const [movieName, setMovieName] = useState("Lord of the rings")
+    // const [movieName, setMovieName] = useState("Lord of the rings");
 
     // * resenje: na search movie pretraga da se promeni slika *
     const [movieData, setMovieData] = useState({});
@@ -77,11 +77,10 @@ const Movies = () => {
         axios.get(`${import.meta.env.VITE_OMDBAPI_URL}?t=${movieName}&apikey=${import.meta.env.VITE_OMDBAPI_KEY}`)
             // * resenje: za movieData **
             // * response vec dobijamo od servera, i umesto console.log,  setMovieData
-            // ** -> kada doijem oodgovor od servera: mi hocemo da podesimo kao: movieData !***
+            // ** -> kada doijem oodgovor od servera (response): mi hocemo da podesimo kao: movieData !***
             .then(response => setMovieData(response.data))
-
-            // .then(response => console.log(response.data))
             // .then(response => console.log(response))
+            // .then(response => console.log(response.data))
             // .then(response => console.log(response.data))
     }
     // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) 
@@ -92,7 +91,7 @@ const Movies = () => {
         searchMovieByTitle();
     }, []);
 
-    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) 
+    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) ili ti kada se kompeNTA renderuje
 
     // * Kako se pise:
     // useEffect( () => {
@@ -100,7 +99,6 @@ const Movies = () => {
     // }, []); // prazni array[]  -> * u prevodu: treba da prosledimo metodu koja se poziva da renderuje / * ako zelimo da se nesto izvrsi samo jednom: staviti  prazan array[] * !
 
     // * pozivanje nase metode: metoda cita iz steta: rekli smo da je defaultni state: useState("Lord of the rings") / ** on po defaultu podesava lord of the rings poziva api *
-    // searchMovieByTitle();
     // searchMovieByTitle();
 
     // * nasa meteoda cita iz statea: po defaultui podesava:  useState("Lord of the rings")
@@ -112,7 +110,7 @@ const Movies = () => {
         <>
             <form>
                 <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)} />
-                <button type="button" onClick={searchMovieByTitle} >Search movie</button>
+                <button type="button" onClick={searchMovieByTitle}>Search movies</button>
             </form>
 
             {/* resenje */}
