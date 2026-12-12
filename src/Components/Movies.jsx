@@ -6,7 +6,7 @@ import MovieCard from "../Templates/Snipets/MovieCard"
 
 // * e.currentTarget.value -> value koji mi imamo
 
-// *** onInput={ (e) => setMovieName(e.currentTarget.value -> kada sesvaki put ukuca nesto: mi cemo setovati movieName sa tom vrednoscu koju je krisnik uneo ***
+// *** onInput={ (e) => setMovieName(e.currentTarget.value -> kada se svaki put ukuca nesto: mi cemo setovati movieName sa tom vrednoscu koju je krisnik uneo ***
 
 // * const [movieName, setMovieName] = useState() -> napravili smo state koji ce drzati ime tog filma ***
 
@@ -53,6 +53,7 @@ import MovieCard from "../Templates/Snipets/MovieCard"
 const Movies = () => {
 
     // * text: text za movieName / napravili smo state koji ce nam drzati ime tog filma: setMovieName *
+    // const [movieName, setMovieName] = useState()
     // const [movieName, setMovieName] = useState();
 
     // * resenje: treba da pokazemo: lord of the rings filmove na page load-u (da to bude default) -> da bude default: useState("Lord of the rings") -> da prvi put kada se ocita komponenta da pozove * !
@@ -74,10 +75,12 @@ const Movies = () => {
         // ** umesto Terminator ide movieName: zbog pretrage na osnovu movieName koji smo mi uneli ***
         // https://www.omdbapi.com/?t=Terminator
 
+
         axios.get(`${import.meta.env.VITE_OMDBAPI_URL}?t=${movieName}&apikey=${import.meta.env.VITE_OMDBAPI_KEY}`)
             // * resenje: za movieData **
             // * response vec dobijamo od servera, i umesto console.log,  setMovieData
             // ** -> kada doijem oodgovor od servera (response): mi hocemo da podesimo kao: movieData !***
+            // .then(response => console.log(response))
             .then(response => setMovieData(response.data))
             // .then(response => console.log(response))
             // .then(response => console.log(response.data))
@@ -100,6 +103,7 @@ const Movies = () => {
 
     // * pozivanje nase metode: metoda cita iz steta: rekli smo da je defaultni state: useState("Lord of the rings") / ** on po defaultu podesava lord of the rings poziva api *
     // searchMovieByTitle();
+    // searchMovieByTitle();
 
     // * nasa meteoda cita iz statea: po defaultui podesava:  useState("Lord of the rings")
     // searchMovieByTitle(); // pozivanje metode
@@ -110,7 +114,7 @@ const Movies = () => {
         <>
             <form>
                 <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)} />
-                <button type="button" onClick={searchMovieByTitle}>Search movies</button>
+                <button type="button" onClick={searchMovieByTitle}>Search movie</button>
             </form>
 
             {/* resenje */}

@@ -41,10 +41,12 @@ console.log(apiUrl)
 
 fetch("https://www.omdbapi.com/?t=Terminator&apikey=b676ab91")
      // * hvatamo response ili ti odgovor koji dobija nazad -> u prvovim than console.log(response) ->  dobijamo ugrubo podatke !
-    // .then(response => console.log(response))
-
+    
     // * u prvom then -> mi poretvoramo taj odgovor koji smo mi dobili u JSON
-    .then(response => response.json()) // da poretvorimo odgovor u JSON
+    // .then(response => console.log(response))
+    .then(response => response.json() ) // da poretvorimo odgovor u JSON
+
+    // * mi sa drugim then: samo ispisujemo odgovor (te podatke) JSON
     .then(jsonResponse => console.log(jsonResponse))
 
 
@@ -53,7 +55,6 @@ fetch("https://www.omdbapi.com/?t=Terminator&apikey=b676ab91")
 axios.get("https://www.omdbapi.com/?t=Terminator&apikey=b676ab91")
     // .then(response => console.log(response))
     .then(response => console.log(response.data))
-
     .catch(error => console.log(error))
 
 
@@ -74,11 +75,11 @@ function App() {
 
     return (
         <>
-            <Navigation />
-            <Search />
-            <SearchResuts />
-            {/* <Movies /> */}
-            <Footer />
+            {/* <Navigation /> */}
+            {/* <Search /> */}
+            {/* <SearchResuts /> */}
+            <Movies />
+            {/* <Footer /> */}
         </>
     )
 }

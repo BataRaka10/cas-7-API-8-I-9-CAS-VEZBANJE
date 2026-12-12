@@ -12,7 +12,7 @@ const Search = () => {
     const [movies, setMovies] = useState([]);
     // const [movies, setMovies] = useState([]);
 
-    const [searchTerm, setSearchTerm] = useState();
+    const [searchTerm ,setSearchTerm] = useState();
     // const [searchTerm, setSearchTerm] = useState();
 
     // * metoda: setMovies: ona nam setuje nas state, kada se taj state setuje: on ce refresovati SearchResults(seearch rezultate), kada god vi dobijete nove podatke: on bukvalno rifresuje sve stvari KOJE KORISTI TAJ STATE !* / Ako smo setovali movije(movies) on ce ce sve stvari koji koriosti movies da refresuje ukljucujuci SearchResults: Preci ce preko svih rezultata i za svaki taj rezutat vraca jedan MovieCard !!! ** 
@@ -46,20 +46,17 @@ const Search = () => {
             <Form className="bg-dark text-white">
 
                 <Container className="p-5">
-
                     <Form.Group className="mb-3" controlId="formBasicTerm">
-                        <Form.Label>Movie title</Form.Label>
-                        <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter movie title" />
-                    </Form.Group>
+                    <Form.Label>Movie title</Form.Label>
+                    <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter email" />
+                </Form.Group>
 
-                    <Button variant="primary" type="button" onClick={searchMovies}>
+                    <Button variant="primary" type="button" onClick={searchMovies} >
                         Search:
                     </Button>
-
                 </Container>
 
             </Form>
-
             {/* <SearchResuts movies={movies} /> */}
             {/* prosledjivanje filmova(movies)(prop) */}
             <SearchResuts movies={movies} />
