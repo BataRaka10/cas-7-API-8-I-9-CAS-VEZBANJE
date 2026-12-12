@@ -11,7 +11,7 @@ const Navigation = () => {
 
     return (
         <>
-            <Navbar expand="lg" className="bg-dark text-white" data-bs-theme="dark">
+            <Navbar expand="lg" className="bg-dark text-white my-4" data-bs-theme="dark">
             <Container>
                 <Navbar.Brand href="#">Navbar scroll</Navbar.Brand>
                 <Navbar.Toggle aria-controls="navbarScroll" />

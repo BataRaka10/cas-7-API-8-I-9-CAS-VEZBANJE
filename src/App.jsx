@@ -75,11 +75,11 @@ function App() {
 
     return (
         <>
-            {/* <Navigation /> */}
-            {/* <Search /> */}
-            {/* <SearchResuts /> */}
-            <Movies />
-            {/* <Footer /> */}
+            <Navigation />
+            <Search />
+            <SearchResuts />
+            {/* <Movies /> */}
+            <Footer />
         </>
     )
 }

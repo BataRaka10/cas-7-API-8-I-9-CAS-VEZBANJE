@@ -59,7 +59,7 @@ const Search = () => {
             </Form>
             {/* <SearchResuts movies={movies} /> */}
             {/* prosledjivanje filmova(movies)(prop) */}
-            <SearchResuts movies={movies} />
+            {/* <SearchResuts movies={movies} /> */}
         </>
     )
 }

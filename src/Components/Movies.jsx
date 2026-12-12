@@ -90,6 +90,10 @@ const Movies = () => {
 
     // ** uloga useEffect: jeste da izvrsi neki kod na pageload ili kada komponenta renderovanje **
 
+    // ** mi ucitamo komponentu: mi promenimo state, ona se ponovo renderovanje(iz pocetka se izvrsava) i tako ide u krug: menja state: ona sereneruje, menja state ona se renderovanje(i tako ide u krug infilte loop) ** ! 
+
+    // *** -> ako mi ne zelimo da se neso ne izvrsi 100 puta, vec samo jednom = useEfect() -> uloga mi je da: se neki kod izvrsi kada se ta komponenta renderouje: kada je zaus eno to renderovanje, tada taj kod trreba da se izvrsi(page load) *** !
+
     useEffect( () => {
         searchMovieByTitle();
     }, []);
