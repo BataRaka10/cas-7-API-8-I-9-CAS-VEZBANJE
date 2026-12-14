@@ -10,19 +10,22 @@ import MovieCard from "./Snipets/MovieCard";
 // * vezba: kada se ukuca lord of the rings u search: da se prikaze sve filmove gospodara prstenova 
 
 // ** MovieCard = samo  da prikaze podatke **
-const SearchResuts = () => {
+const SearchResuts = ({movies}) => {
     // konzologvatio sve filmove
     // console.log(movies)
     // console.log(movies, "SEARCH RESULTS");
     
     return (
         <>  
-            <div className="bg-dark text-white">
+            <div className="bg-dark">
                 
                 <Container className="d-flex flex-wrap">
                     {/* { movies.map( movie => {
                         return <MovieCard  movie={movie} />
                     })} */}
+                    {/* { movies.map( movie => {
+                        return <MovieCard movie={movie} />
+                    }) } */}
                 </Container>
 
             </div>

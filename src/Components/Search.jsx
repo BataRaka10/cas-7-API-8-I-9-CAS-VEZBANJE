@@ -12,16 +12,16 @@ const Search = () => {
     const [movies, setMovies] = useState([]);
     // const [movies, setMovies] = useState([]);
 
-    const [searchTerm ,setSearchTerm] = useState();
+    const [searchTerm, setSearchTerm] = useState();
     // const [searchTerm, setSearchTerm] = useState();
 
-    // * metoda: setMovies: ona nam setuje nas state, kada se taj state setuje: on ce refresovati SearchResults(seearch rezultate), kada god vi dobijete nove podatke: on bukvalno rifresuje sve stvari KOJE KORISTI TAJ STATE !* / Ako smo setovali movije(movies) on ce ce sve stvari koji koriosti movies da refresuje ukljucujuci SearchResults: Preci ce preko svih rezultata i za svaki taj rezutat vraca jedan MovieCard !!! ** 
+    // * metoda: setMovies: ona nam setuje nas state, kada se taj state setuje: on ce refresovati SearchResults(seearch rezultate), kada god vi dobijete nove podatke: on bukvalno rifresuje sve stvari KOJE KORISTI TAJ STATE !* / Ako smo setovali movije(movies) on ce ce sve stvari koji koriosti movies da refresuje ukljucujuci: SearchResults: Preci ce preko svih rezultata i za svaki taj rezutat vraca jedan MovieCard !!! ** 
 
-    // ? JEDAN MOVIE CARD NAM JE PRIKAZ TO ODREDJEMNOG FILMA **  ./ IMAMO SEARCH (PRETRAGA) **
+    // ** JEDAN MOVIE CARD NAM JE PRIKAZ TO ODREDJEMNOG FILMA **  ./ IMAMO SEARCH (PRETRAGA) **
 
-    // ?  SEARCHRESULTS: TO SU SVI NASI ZAJEDNICKI REZULATI **
+    // **  SEARCHRESULTS: TO SU SVI NASI ZAJEDNICKI REZULATI **
 
-    // ? MOVICARD NA KRAJU: da li nam je optrenan SearchResults (da) reusable komponenta (MOVICARD JEDAN REZULTAT)
+    // ** MOVICARD NA KRAJU: da li nam je optrenan SearchResults (da) reusable komponenta (MOVICARD JEDAN REZULTAT)
 
     const searchMovies = () => {
         console.log(searchTerm)
@@ -32,11 +32,13 @@ const Search = () => {
             // * zastio ne isopisuje poruku:   **
             // * kada mi dobijemo api response, kada dobijam odgovore mi ga ne stavljam u SET, vec samo cobnsollogujrmo, problem nismo ga setovali u steatu !**
             // .then(response => console.log(response))
+            // .then(response => console.log(response))
             // .then(response => console.log(response.data))
             .then(response => setMovies(response.data.Search))
             // .then(response => console.log(response))
             // .then(response => console.log(response.data.Search))
             // .then(response => console.log(response))
+            
             // * uspesno dobijamo rezultate
     }
 
@@ -46,20 +48,22 @@ const Search = () => {
             <Form className="bg-dark text-white">
 
                 <Container className="p-5">
-                    <Form.Group className="mb-3" controlId="formBasicTerm">
-                    <Form.Label>Movie title</Form.Label>
-                    <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter email" />
-                </Form.Group>
+                    <Form.Group className="mb-2" controlId="formBasicTerm">
+                        <Form.Label>Movie title</Form.Label>
+                        <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter movie title" />
+                    </Form.Group>
 
-                    <Button variant="primary" type="button" onClick={searchMovies} >
-                        Search:
-                    </Button>
+                        {/* problem je u kada se klikne na dugmet: ne ispisuje nasu poruku ! *** */}
+                        <Button variant="primary" type="button" onClick={searchMovies} >
+                            Search:
+                        </Button>
                 </Container>
 
             </Form>
             {/* <SearchResuts movies={movies} /> */}
-            {/* prosledjivanje filmova(movies)(prop) */}
-            {/* <SearchResuts movies={movies} /> */}
+            {/* -> *** kako do SearchResults: PREKO SEARCH KOMPONENTE ! *** prosledjivanje filmova(movies)(prop) */}
+
+            <SearchResuts movies={movies} />
         </>
     )
 }

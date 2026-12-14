@@ -53,11 +53,11 @@ import MovieCard from "../Templates/Snipets/MovieCard"
 const Movies = () => {
 
     // * text: text za movieName / napravili smo state koji ce nam drzati ime tog filma: setMovieName *
-    // const [movieName, setMovieName] = useState()
+    // const [movieName, setMovieName] = useState();
     // const [movieName, setMovieName] = useState();
 
     // * resenje: treba da pokazemo: lord of the rings filmove na page load-u (da to bude default) -> da bude default: useState("Lord of the rings") -> da prvi put kada se ocita komponenta da pozove * !
-    const [movieName, setMovieName] = useState("Lord of the rings")
+    const [movieName, setMovieName] = useState("Lord of the rings");
     // const [movieName, setMovieName] = useState("Lord of the rings");
 
     // * resenje: na search movie pretraga da se promeni slika *
@@ -65,32 +65,28 @@ const Movies = () => {
     // const [movieData, setMovieData] = useState({}); // {} = prazan objekat
 
     // * metoda: funkcija *
-    // response vec dobijamo od servera: console.log(response.data)
     const searchMovieByTitle = () => {
         // console.log("Hello World")
         console.log(movieName)
 
         // * DOMACI: cim se ocita stranica u konzoli ispisati da pokusa da nadje Lord of the rings / treba da pozovemo api i da nadje sve filmove Lord of the rings
 
-        // ** umesto Terminator ide movieName: zbog pretrage na osnovu movieName koji smo mi uneli ***
+        // ** umesto Terminator ide movieName: zbog pretrage na osnovu: movieName koji smo mi uneli ***
         // https://www.omdbapi.com/?t=Terminator
-
 
         axios.get(`${import.meta.env.VITE_OMDBAPI_URL}?t=${movieName}&apikey=${import.meta.env.VITE_OMDBAPI_KEY}`)
             // * resenje: za movieData **
             // * response vec dobijamo od servera, i umesto console.log,  setMovieData
             // ** -> kada doijem oodgovor od servera (response): mi hocemo da podesimo kao: movieData !***
-            // .then(response => console.log(response))
             .then(response => setMovieData(response.data))
             // .then(response => console.log(response))
             // .then(response => console.log(response.data))
-            // .then(response => console.log(response.data))
     }
-    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) 
+    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje _-> tada taj kod treba da se izvrsi(page load u javascripti) 
 
     // ** uloga useEffect: jeste da izvrsi neki kod na pageload ili kada komponenta renderovanje **
 
-    // ** mi ucitamo komponentu: mi promenimo state, ona se ponovo renderovanje(iz pocetka se izvrsava) i tako ide u krug: menja state: ona sereneruje, menja state ona se renderovanje(i tako ide u krug infilte loop) ** ! 
+    // ** mi ucitamo komponentu: mi promenimo state, ona se ponovo renderovanje(iz pocetka se izvrsava) i tako ide u krug: menja state: ona sereneruje, menja state ona se renderovanje(i tako ide u krug infite loop) ** ! 
 
     // *** -> ako mi ne zelimo da se neso ne izvrsi 100 puta, vec samo jednom = useEfect() -> uloga mi je da: se neki kod izvrsi kada se ta komponenta renderouje: kada je zaus eno to renderovanje, tada taj kod trreba da se izvrsi(page load) *** !
 
@@ -98,14 +94,14 @@ const Movies = () => {
         searchMovieByTitle();
     }, []);
 
-    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) ili ti kada se kompeNTA renderuje
+    // * useEfect = uloga mu je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) ili ti kada se komponenta renderuje **
 
     // * Kako se pise:
     // useEffect( () => {
     //     searchMovieByTitle();
-    // }, []); // prazni array[]  -> * u prevodu: treba da prosledimo metodu koja se poziva da renderuje / * ako zelimo da se nesto izvrsi samo jednom: staviti  prazan array[] * !
+    // }, []); // * prazni array[]  -> * u prevodu: treba da prosledimo metodu koja se poziva da renderuje / * ako zelimo da se nesto izvrsi samo jednom: staviti  prazan array[] * !
 
-    // * pozivanje nase metode: metoda cita iz steta: rekli smo da je defaultni state: useState("Lord of the rings") / ** on po defaultu podesava lord of the rings poziva api *
+    // * pozivanje nase metode: metoda cita iz steta: rekli smo da je defaultni state: useState("Lord of the rings") / ** on po defaultu podesava lord of the rings poziva api / prvi put kada se ocita ova komponenta da pozove! **
     // searchMovieByTitle();
     // searchMovieByTitle();
 
@@ -118,7 +114,7 @@ const Movies = () => {
         <>
             <form>
                 <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)} />
-                <button type="button" onClick={searchMovieByTitle}>Search movie</button>
+                <button type="button" onClick={searchMovieByTitle} >Search movie</button>
             </form>
 
             {/* resenje */}
@@ -127,7 +123,7 @@ const Movies = () => {
             <p>{movieData.Plot}</p> */}
 
             {/* movieCard: za pokazivanje podataka , preko propa prihvata podatke ({movie}) , pozovemo movieCard i prosledimo informacije  */}
-
+            
             <MovieCard movie={movieData} />
             {/* <MovieCard movie={movieData}/> */}
         </>
