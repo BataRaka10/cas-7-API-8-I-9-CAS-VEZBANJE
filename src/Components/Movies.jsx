@@ -53,7 +53,7 @@ import MovieCard from "../Templates/Snipets/MovieCard"
 const Movies = () => {
 
     // * text: text za movieName / napravili smo state koji ce nam drzati ime tog filma: setMovieName *
-    // const [movieName, setMovieName] = useState();
+    
     // const [movieName, setMovieName] = useState();
 
     // * resenje: treba da pokazemo: lord of the rings filmove na page load-u (da to bude default) -> da bude default: useState("Lord of the rings") -> da prvi put kada se ocita komponenta da pozove * !
@@ -61,7 +61,7 @@ const Movies = () => {
     // const [movieName, setMovieName] = useState("Lord of the rings");
 
     // * resenje: na search movie pretraga da se promeni slika *
-    const [movieData, setMovieData] = useState({});
+    const [movieData, setMovieData] = useState({})
     // const [movieData, setMovieData] = useState({}); // {} = prazan objekat
 
     // * metoda: funkcija *
@@ -78,15 +78,17 @@ const Movies = () => {
             // * resenje: za movieData **
             // * response vec dobijamo od servera, i umesto console.log,  setMovieData
             // ** -> kada doijem oodgovor od servera (response): mi hocemo da podesimo kao: movieData !***
+            // .then(response => setMovieData(response.data))
             .then(response => setMovieData(response.data))
+            // .then(response => console.log(response.data))
             // .then(response => console.log(response))
             // .then(response => console.log(response.data))
     }
-    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje _-> tada taj kod treba da se izvrsi(page load u javascripti) 
+    // * useEfect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje --> tada taj kod treba da se izvrsi(page load u javascripti) 
 
     // ** uloga useEffect: jeste da izvrsi neki kod na pageload ili kada komponenta renderovanje **
 
-    // ** mi ucitamo komponentu: mi promenimo state, ona se ponovo renderovanje(iz pocetka se izvrsava) i tako ide u krug: menja state: ona sereneruje, menja state ona se renderovanje(i tako ide u krug infite loop) ** ! 
+    // ** mi ucitamo komponentu: mi promenimo state, ona se ponovo renderovanje(iz pocetka se izvrsava) i tako ide u krug: menja state: ona se reneruje, menja state ona se renderovanje(i tako ide u krug infite loop) ** ! 
 
     // *** -> ako mi ne zelimo da se neso ne izvrsi 100 puta, vec samo jednom = useEfect() -> uloga mi je da: se neki kod izvrsi kada se ta komponenta renderouje: kada je zaus eno to renderovanje, tada taj kod trreba da se izvrsi(page load) *** !
 
@@ -114,7 +116,7 @@ const Movies = () => {
         <>
             <form>
                 <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)} />
-                <button type="button" onClick={searchMovieByTitle} >Search movie</button>
+                <button type="button" onClick={searchMovieByTitle} >Serch movie</button>
             </form>
 
             {/* resenje */}

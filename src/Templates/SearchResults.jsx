@@ -17,15 +17,23 @@ const SearchResuts = ({movies}) => {
     
     return (
         <>  
+            
             <div className="bg-dark">
                 
                 <Container className="d-flex flex-wrap">
-                    {/* { movies.map( movie => {
-                        return <MovieCard  movie={movie} />
-                    })} */}
+                    { movies.map( movie => {
+                        return <MovieCard movie={movie} />
+                    }) }
+
                     {/* { movies.map( movie => {
                         return <MovieCard movie={movie} />
                     }) } */}
+
+                    {/* <MovieCard />
+                    <MovieCard />
+                    <MovieCard />
+                    <MovieCard />
+                    <MovieCard /> */}
                 </Container>
 
             </div>

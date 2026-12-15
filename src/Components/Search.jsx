@@ -38,6 +38,7 @@ const Search = () => {
             // .then(response => console.log(response))
             // .then(response => console.log(response.data.Search))
             // .then(response => console.log(response))
+            // .then(response => console.log(response))
             
             // * uspesno dobijamo rezultate
     }
@@ -45,24 +46,24 @@ const Search = () => {
     // * formBasicTerm = trm koji trazimo i da nadjem resenje za dugme da pocinje na startu * !
     return (
         <>
-            <Form className="bg-dark text-white">
+            <Form className="bg-dark text-white mt-2">
 
                 <Container className="p-5">
-                    <Form.Group className="mb-2" controlId="formBasicTerm">
-                        <Form.Label>Movie title</Form.Label>
-                        <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter movie title" />
-                    </Form.Group>
+                    <Form.Group className="mb-3" controlId="formBasicTerm">
+                    <Form.Label>Movie title</Form.Label>
+                    <Form.Control onInput={ (e) => setSearchTerm(e.currentTarget.value)} type="email" placeholder="Enter movie title" />
+                </Form.Group>
 
-                        {/* problem je u kada se klikne na dugmet: ne ispisuje nasu poruku ! *** */}
-                        <Button variant="primary" type="button" onClick={searchMovies} >
-                            Search:
-                        </Button>
+                    {/* problem je u kada se klikne na dugmet: ne ispisuje nasu poruku ! *** */}
+                    <Button variant="primary" type="button" onClick={searchMovies} >
+                        Search:
+                    </Button>
+                
                 </Container>
 
             </Form>
             {/* <SearchResuts movies={movies} /> */}
             {/* -> *** kako do SearchResults: PREKO SEARCH KOMPONENTE ! *** prosledjivanje filmova(movies)(prop) */}
-
             <SearchResuts movies={movies} />
         </>
     )

@@ -40,7 +40,7 @@ console.log(apiUrl)
 // ** GET METODA kada imamo ovako vidljive (expose)?t=Terminator&apikey=b676ab91
 
 fetch("https://www.omdbapi.com/?t=Terminator&apikey=b676ab91")
-    // * hvatamo response ili ti odgovor koji dobija nazad --> u prvovim than console.log(response) ->  dobijamo ugrubo podatke !
+    // * hvatamo response ili ti odgovor koji dobija nazad -> u prvovim than console.log(response) ->  dobijamo ugrubo podatke !
     // .then(response => console.log(response))
 
     // * u prvom then -> mi poretvoramo taj odgovor koji smo mi dobili u JSON
@@ -64,7 +64,6 @@ axios.get(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.e
 
 console.log(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
 
-
 // axios.get(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
 
 // console.log(import.meta.env.VITE_OMDBAPI_URL+"?t=Terminator&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
@@ -76,11 +75,11 @@ function App() {
 
     return (
         <>
-            <Navigation />
-            <Search />
-            <SearchResuts />
-            {/* <Movies /> */}
-            <Footer />
+            {/* <Navigation /> */}
+            {/* <Search /> */}
+            {/* <SearchResuts /> */}
+            <Movies />
+            {/* <Footer /> */}
         </>
     )
 }
