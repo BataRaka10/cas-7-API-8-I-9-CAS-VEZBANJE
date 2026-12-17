@@ -25,8 +25,9 @@ import SearchResuts from './Templates/SearchResults'
 // * primer api poziva
 // * https://www.omdbapi.com/?t=Terminator&apikey=b676ab91
 
-// .env -> odnosi se na fajl = VITE - i iz njega izvuci: VITE_OMDBAPI_KEY
-// REACT_APP_OMDBAPI_KEY -> izvuci iz njega REACT_APP_OMDBAPI_KEY
+
+// * .env -> odnosi se na fajl = VITE - i iz njega izvuci: VITE_OMDBAPI_KEY
+// * REACT_APP_OMDBAPI_KEY -> izvuci iz njega REACT_APP_OMDBAPI_KEY
 
 const apiKey = import.meta.env.VITE_OMDBAPI_KEY
 
@@ -75,11 +76,11 @@ function App() {
 
     return (
         <>
-            {/* <Navigation /> */}
-            {/* <Search /> */}
-            {/* <SearchResuts /> */}
-            <Movies />
-            {/* <Footer /> */}
+            <Navigation />
+            <Search />
+            <SearchResuts />
+            {/* <Movies /> */}
+            <Footer />
         </>
     )
 }

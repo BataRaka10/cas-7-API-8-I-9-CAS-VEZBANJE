@@ -48,7 +48,7 @@ const Navigation = () => {
                     </Form>
                     </Navbar.Collapse>
                 </Container>
-                </Navbar>
+            </Navbar>
         </>
     )
 }

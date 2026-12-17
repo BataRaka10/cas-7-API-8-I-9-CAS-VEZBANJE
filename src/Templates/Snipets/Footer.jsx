@@ -4,8 +4,8 @@ const Footer = () => {
 
     return (
         <>
-            <footer className="bg-dark mt-2 text-white p-4 d-flex justify-content-center align-items-center">
-                <h4 className="m-0"> copyrights &copy; Ana Movies 2026.</h4>
+            <footer className="bg-dark text-white d-flex justify-content-center align-items-center mt-2 p-3">
+                <h4 className="m-0"> copyrights &copy; Ana Movies 2026</h4>
             </footer>
         </>
     )
